@@ -43,7 +43,3 @@ def somar_cliques(db: Session, visitante_id: str, categoria_ids: list[int], mome
         set_={"cliques": Interesse.cliques + 1, "ultimo_clique": momento},
     )
     db.execute(comando)
-
-
-def apagar_interesses(db: Session, visitante_id: str):
-    db.query(Interesse).filter(Interesse.visitante_id == visitante_id).delete()
