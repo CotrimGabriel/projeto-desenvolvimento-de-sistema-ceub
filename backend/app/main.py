@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import PASTA_FRONTEND
-from app.controllers import autenticacao, eventos, produtos
+from app.controllers import admin, autenticacao, categorias, checkout, eventos, minha_loja, produtos
 from app.core.excecoes import AcessoNegado, Conflito, DadosInvalidos, ErroNegocio, NaoAutenticado, NaoEncontrado
 from app.seed import preparar_banco
 
@@ -25,9 +25,13 @@ async def ciclo_de_vida(app):
 
 
 app = FastAPI(
-    title="API de Taggeamento Web",
-    description="Protótipo de e-commerce que ordena os produtos conforme as categorias clicadas por cada visitante.",
-    version="1.0.0",
+    title="Loja Tag: marketplace com taggeamento",
+    description=(
+        "Marketplace com três personas (cliente, vendedor e administrador). A vitrine é ordenada "
+        "conforme as categorias clicadas por cada visitante. Use **Authorize** com `admin` / `admin123` "
+        "para testar as rotas protegidas."
+    ),
+    version="2.0.0",
     lifespan=ciclo_de_vida,
 )
 
@@ -45,7 +49,7 @@ async def tratar_erro_inesperado(request: Request, erro: Exception):
     return JSONResponse(status_code=500, content={"detail": "Erro interno no servidor"})
 
 
-for modulo in (autenticacao, produtos, eventos):
+for modulo in (autenticacao, produtos, eventos, categorias, checkout, minha_loja, admin):
     app.include_router(modulo.router)
 
 app.mount("/", StaticFiles(directory=PASTA_FRONTEND, html=True), name="frontend")
