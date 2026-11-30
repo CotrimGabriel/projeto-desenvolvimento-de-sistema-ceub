@@ -3,44 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Área do administrador - Loja Tag</title>
+    <title>Administração - Loja Tag</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="topo">
-        <div>
-            <h1>Loja Tag</h1>
-            <p>Área do administrador</p>
+    <header id="menu" class="topo"></header>
+
+    <main class="pagina pagina-media">
+        <div id="area-admin" hidden>
+            <section class="painel" aria-labelledby="titulo-categorias">
+                <h2 id="titulo-categorias">Categorias (tags)</h2>
+                <form id="formulario-categoria" class="formulario-linha" novalidate>
+                    <label for="campo-categoria">Nova categoria</label>
+                    <input id="campo-categoria" type="text" maxlength="50" placeholder="Ex.: Pets" required>
+                    <button class="botao-principal" type="submit">Criar</button>
+                </form>
+                <p id="erro-categoria" class="erro-login" role="alert"></p>
+                <ul id="lista-categorias" class="lista-gestao" aria-live="polite"></ul>
+            </section>
+
+            <section class="painel" aria-labelledby="titulo-vendedores">
+                <div class="painel-cabecalho">
+                    <h2 id="titulo-vendedores">Vendedores</h2>
+                    <div class="campo campo-inline">
+                        <label for="filtro-status">Status</label>
+                        <select id="filtro-status">
+                            <option value="">Todos</option>
+                            <option value="pendente">Pendentes</option>
+                            <option value="aprovado">Aprovados</option>
+                            <option value="suspenso">Suspensos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tabela-rolagem">
+                    <table class="tabela">
+                        <caption class="somente-leitor">Lista de vendedores</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Vendedor</th>
+                                <th scope="col">Loja</th>
+                                <th scope="col">Produtos</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-vendedores" aria-live="polite"></tbody>
+                    </table>
+                </div>
+            </section>
         </div>
-        <a class="link-topo" href="index.html">Voltar para a loja</a>
-    </header>
-
-    <main class="pagina-admin">
-        <section id="tela-login" class="caixa-login" aria-labelledby="titulo-login">
-            <h2 id="titulo-login">Entrar</h2>
-            <form id="formulario-login" novalidate>
-                <label for="campo-usuario">Usuário</label>
-                <input id="campo-usuario" name="usuario" type="text" autocomplete="username" required>
-
-                <label for="campo-senha">Senha</label>
-                <input id="campo-senha" name="senha" type="password" autocomplete="current-password" required>
-
-                <p id="erro-login" class="erro-login" role="alert"></p>
-
-                <button id="botao-entrar" class="botao-principal" type="submit">Entrar</button>
-            </form>
-        </section>
-
-        <section id="painel-admin" class="painel" aria-labelledby="titulo-painel" hidden>
-            <div class="painel-cabecalho">
-                <h2 id="titulo-painel">Olá, <span id="nome-administrador"></span></h2>
-                <button id="botao-sair" class="botao-secundario" type="button">Sair</button>
-            </div>
-            <p>Você está logado como administrador.</p>
-        </section>
     </main>
 
-    <script src="admin.js"></script>
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/paginas/admin.js"></script>
 </body>
 </html>

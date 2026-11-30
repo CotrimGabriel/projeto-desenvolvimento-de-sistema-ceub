@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Loja Tag</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="menu" class="topo"></header>
+
+    <main class="pagina pagina-estreita">
+        <section class="painel" aria-labelledby="titulo-carrinho">
+            <h2 id="titulo-carrinho">Seu carrinho</h2>
+            <ul id="itens-carrinho" class="itens-carrinho" aria-live="polite"></ul>
+            <div class="total-carrinho">
+                <span>Total</span>
+                <strong id="total-carrinho">R$ 0,00</strong>
+            </div>
+            <div class="acoes">
+                <a class="botao-secundario" href="index.html">Continuar comprando</a>
+                <a id="botao-finalizar" class="botao-principal" href="checkout.html">Finalizar compra</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/paginas/carrinho.js"></script>
+</body>
+</html>

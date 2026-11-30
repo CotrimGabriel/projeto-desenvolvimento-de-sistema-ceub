@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra - Loja Tag</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="menu" class="topo"></header>
+
+    <main class="pagina pagina-estreita">
+        <p class="aviso-demo" role="note">
+            <strong>Demonstração:</strong> nenhum pagamento é processado, nenhum dado de cartão é pedido
+            ou guardado, e nada será entregue.
+        </p>
+
+        <div id="area-checkout" hidden>
+            <section class="painel" aria-labelledby="titulo-resumo">
+                <h2 id="titulo-resumo">Resumo do pedido</h2>
+                <ul id="resumo-itens" class="itens-carrinho"></ul>
+                <div class="total-carrinho">
+                    <span>Total</span>
+                    <strong id="resumo-total">R$ 0,00</strong>
+                </div>
+            </section>
+
+            <form id="formulario-checkout" class="painel formulario" novalidate aria-labelledby="titulo-entrega">
+                <h2 id="titulo-entrega">Endereço de entrega</h2>
+
+                <label for="campo-destinatario">Nome de quem recebe</label>
+                <input id="campo-destinatario" type="text" autocomplete="name" maxlength="100" required>
+
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="campo-cep">CEP</label>
+                        <input id="campo-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required>
+                    </div>
+                    <div class="campo campo-largo">
+                        <label for="campo-rua">Rua</label>
+                        <input id="campo-rua" type="text" autocomplete="address-line1" maxlength="150" required>
+                    </div>
+                </div>
+
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="campo-numero">Número</label>
+                        <input id="campo-numero" type="text" maxlength="10" required>
+                    </div>
+                    <div class="campo campo-largo">
+                        <label for="campo-complemento">Complemento (opcional)</label>
+                        <input id="campo-complemento" type="text" autocomplete="address-line2" maxlength="100">
+                    </div>
+                </div>
+
+                <div class="linha-campos">
+                    <div class="campo campo-largo">
+                        <label for="campo-cidade">Cidade</label>
+                        <input id="campo-cidade" type="text" autocomplete="address-level2" maxlength="100" required>
+                    </div>
+                    <div class="campo">
+                        <label for="campo-uf">UF</label>
+                        <input id="campo-uf" type="text" autocomplete="address-level1" maxlength="2" placeholder="DF" required>
+                    </div>
+                </div>
+
+                <fieldset class="opcoes">
+                    <legend>Forma de pagamento (só para escolher)</legend>
+                    <label><input type="radio" name="pagamento" value="cartao"> Cartão de crédito</label>
+                    <label><input type="radio" name="pagamento" value="pix"> Pix</label>
+                    <label><input type="radio" name="pagamento" value="boleto"> Boleto</label>
+                </fieldset>
+                <p id="erro-pagamento" class="erro-campo"></p>
+                <p class="dica">Nesta demonstração não pedimos número de cartão nem qualquer outro dado de pagamento.</p>
+
+                <p id="erro-checkout" class="erro-login" role="alert"></p>
+                <button id="botao-confirmar" class="botao-principal" type="submit">Confirmar pedido</button>
+            </form>
+        </div>
+
+        <section id="carrinho-vazio" class="painel mensagem-pagina" hidden>
+            <h2>Seu carrinho está vazio</h2>
+            <p>Adicione produtos antes de finalizar a compra.</p>
+            <a class="botao-principal" href="index.html">Ir para a loja</a>
+        </section>
+
+        <section id="confirmacao" class="painel mensagem-pagina" tabindex="-1" aria-labelledby="titulo-confirmacao" hidden>
+            <h2 id="titulo-confirmacao">Pedido confirmado!</h2>
+            <p>Número do pedido: <strong id="numero-pedido"></strong></p>
+            <p id="detalhes-pedido"></p>
+            <p id="aviso-pedido" class="dica"></p>
+            <a class="botao-principal" href="index.html">Voltar para a loja</a>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/paginas/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Loja Tag</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="menu" class="topo"></header>
+
+    <main class="pagina">
+        <section class="caixa-login" aria-labelledby="titulo-login">
+            <h2 id="titulo-login">Entrar</h2>
+            <p id="motivo-login" class="motivo-login" hidden></p>
+            <form id="formulario-login" class="formulario" novalidate>
+                <label for="campo-usuario">Usuário</label>
+                <input id="campo-usuario" name="usuario" type="text" autocomplete="username" required>
+
+                <label for="campo-senha">Senha</label>
+                <input id="campo-senha" name="senha" type="password" autocomplete="current-password" required>
+
+                <p id="erro-login" class="erro-login" role="alert"></p>
+
+                <button id="botao-entrar" class="botao-principal" type="submit">Entrar</button>
+            </form>
+            <p class="rodape-caixa">Ainda não tem conta? <a id="link-cadastro" href="cadastro.html">Cadastre-se</a></p>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/paginas/login.js"></script>
+</body>
+</html>

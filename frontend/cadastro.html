@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Loja Tag</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="menu" class="topo"></header>
+
+    <main class="pagina">
+        <section class="caixa-login" aria-labelledby="titulo-cadastro">
+            <h2 id="titulo-cadastro">Criar conta</h2>
+            <form id="formulario-cadastro" class="formulario" novalidate>
+                <fieldset class="opcoes">
+                    <legend>Eu quero</legend>
+                    <label><input type="radio" name="tipo" value="cliente" checked> Comprar (cliente)</label>
+                    <label><input type="radio" name="tipo" value="vendedor"> Vender e comprar (vendedor)</label>
+                </fieldset>
+
+                <label for="campo-nome">Nome completo</label>
+                <input id="campo-nome" type="text" autocomplete="name" maxlength="100" required>
+
+                <label for="campo-usuario">Usuário</label>
+                <input id="campo-usuario" type="text" autocomplete="username" maxlength="50" required>
+                <small class="dica">Letras, números, ponto, hífen ou sublinhado.</small>
+
+                <label for="campo-senha">Senha</label>
+                <input id="campo-senha" type="password" autocomplete="new-password" maxlength="72" required>
+                <small class="dica">Pelo menos 6 caracteres.</small>
+
+                <label for="campo-confirmacao">Confirme a senha</label>
+                <input id="campo-confirmacao" type="password" autocomplete="new-password" maxlength="72" required>
+
+                <div id="grupo-loja" class="formulario" hidden>
+                    <label for="campo-loja">Nome da loja</label>
+                    <input id="campo-loja" type="text" maxlength="100">
+                    <small class="dica">A loja fica pendente até um administrador aprovar.</small>
+                </div>
+
+                <p id="erro-cadastro" class="erro-login" role="alert"></p>
+
+                <button id="botao-cadastrar" class="botao-principal" type="submit">Criar conta</button>
+            </form>
+            <p class="rodape-caixa">Já tem conta? <a href="login.html">Entrar</a></p>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/paginas/cadastro.js"></script>
+</body>
+</html>

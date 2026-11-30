@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha loja - Loja Tag</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="menu" class="topo"></header>
+
+    <main class="pagina pagina-media">
+        <section id="situacao-loja" class="painel mensagem-pagina" role="alert" hidden>
+            <h2 id="titulo-situacao"></h2>
+            <p id="texto-situacao"></p>
+            <a class="botao-principal" href="index.html">Ir para a loja</a>
+        </section>
+
+        <div id="gestao-loja" hidden>
+            <form id="formulario-loja" class="painel formulario" novalidate aria-labelledby="titulo-loja">
+                <h2 id="titulo-loja">Dados da loja</h2>
+                <label for="campo-nome-loja">Nome da loja</label>
+                <input id="campo-nome-loja" type="text" maxlength="100" required>
+                <label for="campo-descricao-loja">Descrição</label>
+                <textarea id="campo-descricao-loja" rows="3" maxlength="1000"></textarea>
+                <div class="acoes">
+                    <button class="botao-principal" type="submit">Salvar loja</button>
+                </div>
+            </form>
+
+            <section class="painel" aria-labelledby="titulo-produtos">
+                <div class="painel-cabecalho">
+                    <h2 id="titulo-produtos">Meus produtos</h2>
+                    <button id="botao-novo-produto" class="botao-principal" type="button">Novo produto</button>
+                </div>
+
+                <form id="formulario-produto" class="formulario caixa-formulario" novalidate aria-labelledby="titulo-formulario-produto" hidden>
+                    <h3 id="titulo-formulario-produto">Novo produto</h3>
+                    <label for="campo-nome-produto">Nome</label>
+                    <input id="campo-nome-produto" type="text" maxlength="100" required>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="campo-preco">Preço (R$)</label>
+                            <input id="campo-preco" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" required>
+                        </div>
+                        <div class="campo campo-largo">
+                            <label for="campo-imagem">Emoji ou URL da imagem</label>
+                            <input id="campo-imagem" type="text" maxlength="500" placeholder="🐶 ou https://..." required>
+                        </div>
+                    </div>
+
+                    <label for="campo-descricao-produto">Descrição</label>
+                    <textarea id="campo-descricao-produto" rows="2" maxlength="1000"></textarea>
+
+                    <fieldset class="opcoes opcoes-grade">
+                        <legend>Categorias (tags)</legend>
+                        <div id="lista-categorias" class="grade-categorias"></div>
+                    </fieldset>
+
+                    <p id="erro-produto" class="erro-login" role="alert"></p>
+                    <div class="acoes">
+                        <button id="botao-cancelar-produto" class="botao-secundario" type="button">Cancelar</button>
+                        <button id="botao-salvar-produto" class="botao-principal" type="submit">Salvar produto</button>
+                    </div>
+                </form>
+
+                <ul id="lista-produtos" class="lista-gestao" aria-live="polite"></ul>
+            </section>
+        </div>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/paginas/minha-loja.js"></script>
+</body>
+</html>
