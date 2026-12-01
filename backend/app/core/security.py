@@ -15,7 +15,6 @@ def senha_confere(senha: str, senha_hash: str) -> bool:
     return bcrypt.checkpw(senha.encode(), senha_hash.encode())
 
 
-# Usado quando o usuário não existe, para o login levar o mesmo tempo nos dois casos.
 HASH_FALSO = gerar_hash(str(uuid.uuid4()))
 
 

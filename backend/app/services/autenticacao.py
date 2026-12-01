@@ -1,5 +1,3 @@
-"""Cadastro, login, sessão e regras de papel."""
-
 from sqlalchemy.orm import Session
 
 from app.core import security
@@ -17,7 +15,6 @@ MENSAGENS_STATUS_VENDEDOR = {
 
 def fazer_login(db: Session, usuario: str, senha: str) -> tuple[str, Usuario]:
     conta = repositorio.buscar_por_login(db, usuario.strip())
-    # Sem a conta, compara com um hash falso: a resposta leva o mesmo tempo e não revela quem existe.
     hash_salvo = conta.senha_hash if conta else security.HASH_FALSO
     if not security.senha_confere(senha, hash_salvo) or conta is None:
         raise NaoAutenticado(MENSAGEM_LOGIN_INVALIDO)
@@ -27,14 +24,12 @@ def fazer_login(db: Session, usuario: str, senha: str) -> tuple[str, Usuario]:
 def usuario_do_token(db: Session, token: str) -> Usuario:
     dados = security.ler_token(token) or {}
     conta = repositorio.buscar_por_id(db, int(dados["sub"])) if str(dados.get("sub", "")).isdigit() else None
-    # O papel do token precisa bater com o do banco (ex.: vendedor removido perde a sessão).
     if conta is None or conta.papel != dados.get("papel"):
         raise NaoAutenticado(MENSAGEM_SESSAO_INVALIDA)
     return conta
 
 
 def _criar_conta(db: Session, conta: Cliente, senha: str) -> Cliente:
-    """Parte comum dos cadastros. O vendedor reaproveita tudo o que o cliente usa."""
     if repositorio.buscar_por_login(db, conta.usuario) is not None:
         raise Conflito("Este nome de usuário já está em uso")
     conta.usuario = conta.usuario.lower()
@@ -57,7 +52,6 @@ def cadastrar_vendedor(db: Session, nome: str, usuario: str, senha: str, nome_lo
 
 
 def tem_papel(conta: Usuario, papeis: tuple[str, ...]) -> bool:
-    """Usa isinstance: como Vendedor herda de Cliente, quem exige "cliente" também aceita o vendedor."""
     return isinstance(conta, tuple(PAPEIS[papel] for papel in papeis))
 
 

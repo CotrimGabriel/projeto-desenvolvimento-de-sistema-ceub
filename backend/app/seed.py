@@ -1,5 +1,3 @@
-"""Dados iniciais. Roda na subida da aplicação e é idempotente: só cria o que falta."""
-
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
@@ -9,13 +7,10 @@ from app.database import Base, engine
 from app.models import STATUS_APROVADO, STATUS_PENDENTE, Administrador, Categoria, Cliente, Loja, Produto, Vendedor
 from app.repositories import usuarios as repositorio_usuarios
 
-# A ordem define os IDs e, por isso, a ordem inicial da vitrine (antes de qualquer clique).
 CATEGORIAS = ["Eletrônicos", "Moda", "Casa", "Esporte", "Livros", "Beleza", "Brinquedos", "Games"]
 
 CLIENTE_DEMO = ("cliente", "cliente123", "Carla Cliente")
 
-# (usuário, senha, nome, status, nome da loja, descrição da loja, produtos)
-# Cada produto: (nome, preço, emoji, descrição, [categorias])
 VENDEDORES_DEMO = [
     ("vendedor", "vendedor123", "Vítor Vendedor", STATUS_APROVADO, "Mega Tech", "Eletrônicos e games com garantia.", [
         ("Fone Bluetooth", 149.90, "🎧", "Fone sem fio com 20 horas de bateria.", ["Eletrônicos"]),
@@ -71,7 +66,6 @@ VENDEDORES_DEMO = [
         ("Guia de Videogames Retrô", 89.90, "👾", "A história dos clássicos.", ["Livros", "Games"]),
         ("Caderno de Desenho", 34.90, "✏️", "Papel 150 g, 96 folhas.", ["Livros"]),
     ]),
-    # Vendedor pendente: serve para testar a moderação. Os produtos dele não aparecem na vitrine.
     ("novo.vendedor", "novo123", "Nina Rocha", STATUS_PENDENTE, "Empório Novo", "Cestas e presentes.", [
         ("Cesta de Café da Manhã", 149.90, "🧺", "Pães, geleias e frutas.", ["Casa"]),
         ("Kit Churrasco", 129.90, "🍖", "Tábua, faca e garfo.", ["Casa"]),
@@ -120,7 +114,6 @@ def popular_demonstracao(db: Session):
 
 
 def preparar_banco():
-    """Cria as tabelas e os dados iniciais. O advisory lock evita corrida entre processos."""
     with engine.begin() as conexao:
         conexao.execute(text("SELECT pg_advisory_xact_lock(1)"))
         Base.metadata.create_all(conexao)

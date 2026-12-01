@@ -10,7 +10,6 @@ from app.schemas.comum import RESPOSTA_404, RESPOSTA_409, RESPOSTAS_PROTEGIDAS
 from app.schemas.loja import VendedorResposta
 from app.services import categorias, moderacao
 
-# O router inteiro só aceita o administrador.
 router = APIRouter(
     prefix="/api/admin",
     dependencies=[Depends(exigir_papel("administrador"))],

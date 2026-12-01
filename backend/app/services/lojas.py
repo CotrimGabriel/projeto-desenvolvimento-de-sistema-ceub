@@ -1,5 +1,3 @@
-"""Minha loja: o vendedor aprovado edita a loja e faz o CRUD dos próprios produtos."""
-
 import re
 
 from sqlalchemy.orm import Session
@@ -44,7 +42,6 @@ def _preencher(db: Session, produto: Produto, dados: dict) -> Produto:
 
 
 def _buscar_meu_produto(db: Session, vendedor: Vendedor, produto_id: int) -> Produto:
-    # A busca é feita só dentro da loja do vendedor: produto de outra loja dá 404.
     produto = repositorio_produtos.buscar_da_loja(db, vendedor.loja.id, produto_id)
     if produto is None:
         raise NaoEncontrado("Produto não encontrado na sua loja")

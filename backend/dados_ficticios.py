@@ -1,15 +1,3 @@
-"""Gera visitantes e cliques fictícios para testes e demonstração.
-
-Uso, com o projeto rodando (docker compose up):
-
-    docker compose exec app python dados_ficticios.py
-
-Os produtos, as lojas e os usuários de demonstração já vêm do seed (app/seed.py).
-Este script só acrescenta visitantes anônimos com cliques espalhados pelos
-últimos 90 dias e dois administradores extras. Pode ser rodado várias vezes:
-os visitantes fictícios são recriados do zero a cada execução.
-"""
-
 import random
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -23,15 +11,14 @@ from app.seed import preparar_banco
 
 SEMENTE = 2026
 QUANTIDADE_VISITANTES = 60
-PREFIXO_VISITANTE = "f1c71c10"  # marca os IDs fictícios para poder apagá-los depois
+PREFIXO_VISITANTE = "f1c71c10"
 
-# Perfis de comportamento: peso de cada categoria nos cliques do visitante.
 PERFIS = [
-    {"Eletrônicos": 8, "Games": 6, "Moda": 1},  # fã de tecnologia
-    {"Moda": 8, "Beleza": 5, "Esporte": 1},  # fã de moda
-    {"Casa": 8, "Livros": 2, "Eletrônicos": 1},  # fã de casa
-    {"Esporte": 6, "Brinquedos": 4, "Moda": 2},  # família esportiva
-    {"Livros": 5, "Games": 3, "Brinquedos": 3},  # leitor e jogador
+    {"Eletrônicos": 8, "Games": 6, "Moda": 1},
+    {"Moda": 8, "Beleza": 5, "Esporte": 1},
+    {"Casa": 8, "Livros": 2, "Eletrônicos": 1},
+    {"Esporte": 6, "Brinquedos": 4, "Moda": 2},
+    {"Livros": 5, "Games": 3, "Brinquedos": 3},
 ]
 
 ADMINISTRADORES_EXTRAS = [
@@ -59,13 +46,12 @@ def criar_visitantes(db, gerador: random.Random) -> int:
         criado_em = agora - timedelta(days=gerador.randint(1, 90), minutes=gerador.randint(0, 1439))
         visitante = Visitante(id=id_ficticio(gerador), criado_em=criado_em)
         db.add(visitante)
-        db.flush()  # grava o visitante antes dos interesses (chave estrangeira)
+        db.flush()
 
-        # Ignora categorias que o administrador tenha removido ou renomeado.
         perfil = {nome: peso for nome, peso in gerador.choice(PERFIS).items() if nome in categorias}
         if not perfil:
             continue
-        cliques_do_visitante = gerador.randint(0, 25)  # alguns visitantes só olham e não clicam
+        cliques_do_visitante = gerador.randint(0, 25)
         escolhas = gerador.choices(list(perfil), weights=list(perfil.values()), k=cliques_do_visitante)
 
         for nome_categoria in set(escolhas):
@@ -93,7 +79,7 @@ def adicionar_administradores(db) -> int:
 
 
 def main():
-    preparar_banco()  # garante tabelas e dados de demonstração
+    preparar_banco()
     gerador = random.Random(SEMENTE)
 
     with SessaoLocal() as db:

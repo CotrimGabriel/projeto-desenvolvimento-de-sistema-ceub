@@ -9,7 +9,6 @@ from app.schemas.loja import LojaEntrada, LojaResposta
 from app.schemas.produto import ProdutoEntrada, ProdutoResposta
 from app.services import lojas
 
-# Todas as rotas exigem um vendedor APROVADO (cliente, admin ou vendedor pendente/suspenso recebem 403).
 router = APIRouter(
     prefix="/api/minha-loja",
     tags=["Minha loja (vendedor)"],

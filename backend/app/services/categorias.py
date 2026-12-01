@@ -1,5 +1,3 @@
-"""Categorias (tags). Só o administrador cria, renomeia ou remove."""
-
 from sqlalchemy.orm import Session
 
 from app.core.excecoes import Conflito, DadosInvalidos, NaoEncontrado
@@ -46,7 +44,6 @@ def remover(db: Session, categoria_id: int):
 
 
 def validar_ids(db: Session, categoria_ids: list[int]) -> list[Categoria]:
-    """Garante que o vendedor só use categorias que já existem."""
     ids = list(dict.fromkeys(categoria_ids))
     categorias = repositorio.buscar_varias(db, ids)
     if len(categorias) != len(ids):

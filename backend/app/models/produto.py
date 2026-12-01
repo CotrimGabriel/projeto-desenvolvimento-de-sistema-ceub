@@ -9,8 +9,6 @@ from app.models.categoria import Categoria
 if TYPE_CHECKING:
     from app.models.loja import Loja
 
-# Relação N:N entre produtos e categorias (as "tags" do produto).
-# O ON DELETE CASCADE faz a tag sumir do produto quando a categoria é removida.
 produto_categorias = Table(
     "produto_categorias",
     Base.metadata,
@@ -26,7 +24,7 @@ class Produto(Base):
     loja_id: Mapped[int] = mapped_column(ForeignKey("lojas.id", ondelete="CASCADE"), nullable=False, index=True)
     nome: Mapped[str] = mapped_column(String(100), nullable=False)
     preco: Mapped[float] = mapped_column(Float, nullable=False)
-    imagem: Mapped[str] = mapped_column(String(500), nullable=False)  # um emoji ou a URL de uma imagem
+    imagem: Mapped[str] = mapped_column(String(500), nullable=False)
     descricao: Mapped[str] = mapped_column(Text, nullable=False, default="")
 
     loja: Mapped["Loja"] = relationship(back_populates="produtos")

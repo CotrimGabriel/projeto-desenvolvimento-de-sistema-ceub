@@ -38,7 +38,6 @@ app = FastAPI(
 
 @app.exception_handler(ErroNegocio)
 async def tratar_erro_de_negocio(request: Request, erro: ErroNegocio):
-    """Único ponto que traduz os erros de negócio em respostas HTTP."""
     codigo = CODIGOS_HTTP.get(type(erro), status.HTTP_400_BAD_REQUEST)
     cabecalhos = {"WWW-Authenticate": "Bearer"} if codigo == status.HTTP_401_UNAUTHORIZED else None
     return JSONResponse(status_code=codigo, content={"detail": erro.mensagem}, headers=cabecalhos)

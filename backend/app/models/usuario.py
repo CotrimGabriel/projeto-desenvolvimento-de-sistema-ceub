@@ -1,16 +1,3 @@
-"""Usuários com herança de tabela única (single table inheritance).
-
-Todos ficam na tabela `usuarios`, e a coluna `papel` diz qual classe carregar:
-
-    Usuario
-    ├── Cliente            papel = "cliente"
-    │   └── Vendedor       papel = "vendedor"   (um vendedor É um cliente)
-    └── Administrador      papel = "administrador"
-
-Como Vendedor herda de Cliente, `isinstance(vendedor, Cliente)` é verdadeiro.
-É isso que permite ao vendedor fazer tudo o que o cliente faz, sem repetir código.
-"""
-
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -47,7 +34,6 @@ class Cliente(Usuario):
 
 
 class Vendedor(Cliente):
-    # Coluna só do vendedor: na tabela única ela fica nula para os outros papéis.
     status_vendedor: Mapped[str | None] = mapped_column(String(20), nullable=True)
     loja: Mapped["Loja"] = relationship(back_populates="vendedor", uselist=False, cascade="all, delete-orphan")
 

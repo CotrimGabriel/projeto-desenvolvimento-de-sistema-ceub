@@ -9,7 +9,6 @@ def _consulta_completa():
 
 
 def _consulta_vitrine():
-    """Só produtos de lojas cujo vendedor está aprovado."""
     return (
         _consulta_completa()
         .join(Produto.loja)
@@ -25,7 +24,6 @@ def listar_vitrine(db: Session, categoria_id: int | None = None, busca: str | No
             Produto.id.in_(select(produto_categorias.c.produto_id).where(produto_categorias.c.categoria_id == categoria_id))
         )
     if busca:
-        # Escapa % e _ para a busca ser literal, e não um padrão do LIKE.
         literal = busca.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         consulta = consulta.where(Produto.nome.ilike(f"%{literal}%", escape="\\"))
     return list(db.scalars(consulta).unique())
@@ -45,7 +43,6 @@ def listar_da_loja(db: Session, loja_id: int) -> list[Produto]:
 
 
 def buscar_da_loja(db: Session, loja_id: int, produto_id: int) -> Produto | None:
-    """Busca o produto só dentro da loja informada: é o que impede um vendedor de mexer no produto de outro."""
     consulta = _consulta_completa().where(Produto.id == produto_id, Produto.loja_id == loja_id)
     return db.scalars(consulta).first()
 

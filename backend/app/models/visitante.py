@@ -12,7 +12,6 @@ def agora() -> datetime:
 
 
 class Visitante(Base):
-    """Visitante anônimo, identificado pelo cookie visitante_id."""
 
     __tablename__ = "visitantes"
 
@@ -21,7 +20,6 @@ class Visitante(Base):
 
 
 class Interesse(Base):
-    """Pontos de uma categoria para um visitante (um ponto por clique)."""
 
     __tablename__ = "interesses"
 

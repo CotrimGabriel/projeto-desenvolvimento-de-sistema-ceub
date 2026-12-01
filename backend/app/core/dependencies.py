@@ -37,11 +37,6 @@ def usuario_logado(token: str = Depends(esquema_oauth), db: Session = Depends(ob
 
 
 def exigir_papel(*papeis: str):
-    """Cria uma dependência que só deixa passar os papéis informados.
-
-    Segue a herança dos modelos: exigir_papel("cliente") aceita cliente E vendedor,
-    porque Vendedor herda de Cliente. Assim não há regra duplicada para o vendedor.
-    """
 
     def verificar(usuario: Usuario = Depends(usuario_logado)) -> Usuario:
         autenticacao.verificar_papel(usuario, papeis)

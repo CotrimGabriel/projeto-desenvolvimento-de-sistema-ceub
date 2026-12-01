@@ -27,6 +27,5 @@ class CadastroClienteEntrada(BaseModel):
 
 
 class CadastroVendedorEntrada(CadastroClienteEntrada):
-    """O cadastro do vendedor é o do cliente com o nome da loja a mais."""
 
     nome_loja: Texto(2, 100)

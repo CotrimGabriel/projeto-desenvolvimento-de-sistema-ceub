@@ -1,5 +1,3 @@
-// Menu fixo no topo, montado conforme o papel do usuário logado.
-
 import { linkDeLogin, sair, usuarioAtual } from "./auth.js";
 import { quantidadeTotal } from "./carrinho.js";
 import { criarBotao, criarElemento } from "./interface.js";
@@ -9,7 +7,6 @@ const CARRINHO = { texto: "Carrinho", href: "carrinho.html", contador: true };
 const MINHA_LOJA = { texto: "Minha loja", href: "minha-loja.html" };
 const ADMINISTRACAO = { texto: "Administração", href: "admin.html" };
 
-// O menu do vendedor é o do cliente com "Minha loja" a mais.
 const ITENS_POR_PAPEL = {
     visitante: () => [LOJA, CARRINHO],
     cliente: () => [LOJA, CARRINHO],

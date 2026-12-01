@@ -1,5 +1,3 @@
-// Minha loja: só para vendedor aprovado. Pendente ou suspenso vê uma explicação.
-
 import { requisitar } from "../api.js";
 import { protegerPagina } from "../auth.js";
 import { criarBotao, criarElemento, criarImagemProduto, criarTags, ehUrl, formatoMoeda, marcarCampo, mostrarAviso } from "../interface.js";

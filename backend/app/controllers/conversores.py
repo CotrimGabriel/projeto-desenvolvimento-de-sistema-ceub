@@ -1,5 +1,3 @@
-"""Convertem entidades do banco nos schemas de resposta da API."""
-
 from app.models import Categoria, Loja, Produto, Usuario, Vendedor
 from app.schemas.auth import UsuarioResposta
 from app.schemas.categoria import CategoriaResposta

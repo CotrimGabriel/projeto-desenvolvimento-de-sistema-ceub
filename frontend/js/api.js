@@ -1,5 +1,3 @@
-// Acesso à API: guarda o token JWT e faz o fetch com o cabeçalho Authorization.
-
 const CHAVE_TOKEN = "loja_token";
 
 export class ErroApi extends Error {
@@ -29,7 +27,6 @@ export function apagarToken() {
     try {
         sessionStorage.removeItem(CHAVE_TOKEN);
     } catch (erro) {
-        // Sem acesso ao sessionStorage não há token para apagar.
     }
 }
 

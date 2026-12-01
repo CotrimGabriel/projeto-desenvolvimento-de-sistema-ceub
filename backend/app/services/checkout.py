@@ -1,6 +1,3 @@
-"""Checkout DEMONSTRATIVO: confere o carrinho e devolve um número de pedido fictício.
-Não cobra nada, não salva o pedido e não recebe dados de cartão."""
-
 import secrets
 from datetime import datetime, timezone
 
@@ -23,7 +20,6 @@ def finalizar(db: Session, cliente: Cliente, itens: list[tuple[int, int]], forma
     if indisponiveis:
         raise DadosInvalidos("Alguns produtos do carrinho não estão mais disponíveis. Remova-os e tente de novo.")
 
-    # O total é calculado com os preços do banco, nunca com os que vieram do navegador.
     total = sum(produtos[produto_id].preco * quantidade for produto_id, quantidade in quantidades.items())
     data = datetime.now(timezone.utc).strftime("%Y%m%d")
     return {

@@ -1,5 +1,3 @@
-// Pequenas funções de interface usadas por todas as páginas.
-
 export const formatoMoeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 const QUANTIDADE_CORES = 8;
@@ -41,7 +39,6 @@ export function ehUrl(texto) {
     return /^https?:\/\//i.test(texto || "");
 }
 
-// O produto tem um emoji ou a URL de uma imagem.
 export function criarImagemProduto(imagem, nome, classe = "card-emoji") {
     const caixa = criarElemento("div", classe);
     if (ehUrl(imagem)) {
@@ -80,7 +77,6 @@ export function mostrarAcessoNegado(mensagem) {
     principal.replaceChildren(secao);
 }
 
-// Marca o campo como inválido para leitores de tela e mostra a mensagem logo abaixo dele.
 export function marcarCampo(campo, mensagem) {
     const idErro = `${campo.id}-erro`;
     let erro = document.getElementById(idErro);
@@ -93,7 +89,6 @@ export function marcarCampo(campo, mensagem) {
     if (mensagem) {
         campo.setAttribute("aria-invalid", "true");
         campo.setAttribute("aria-describedby", idErro);
-        // O erro some assim que a pessoa começa a corrigir o campo.
         campo.addEventListener("input", () => marcarCampo(campo, ""), { once: true });
     } else {
         campo.removeAttribute("aria-invalid");

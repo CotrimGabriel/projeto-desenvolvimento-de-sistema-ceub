@@ -21,8 +21,6 @@ class EnderecoEntrada(BaseModel):
 
 
 class CheckoutEntrada(BaseModel):
-    """Checkout demonstrativo. Não existe campo para dados de cartão: qualquer campo
-    a mais é recusado (extra="forbid"), para nada sensível chegar ao servidor."""
 
     model_config = ConfigDict(extra="forbid")
 

@@ -1,5 +1,3 @@
-// Checkout DEMONSTRATIVO: só cliente (ou vendedor, que herda do cliente) chega aqui.
-
 import { requisitar } from "../api.js";
 import { protegerPagina } from "../auth.js";
 import { esvaziarCarrinho, lerCarrinho, valorTotal } from "../carrinho.js";

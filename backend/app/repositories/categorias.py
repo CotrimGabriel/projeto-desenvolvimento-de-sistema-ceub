@@ -5,7 +5,6 @@ from app.models import Categoria, Interesse, produto_categorias
 
 
 def listar_com_contagem(db: Session) -> list[tuple[Categoria, int]]:
-    """Cada categoria com o número de produtos que usam essa tag."""
     contagem = func.count(produto_categorias.c.produto_id)
     consulta = (
         select(Categoria, contagem)
@@ -21,7 +20,6 @@ def buscar(db: Session, categoria_id: int) -> Categoria | None:
 
 
 def buscar_por_nome(db: Session, nome: str) -> Categoria | None:
-    """Comparação sem diferenciar maiúsculas de minúsculas."""
     return db.scalars(select(Categoria).where(func.lower(Categoria.nome) == nome.lower())).first()
 
 
@@ -43,8 +41,6 @@ def adicionar(db: Session, categoria: Categoria) -> Categoria:
 
 
 def remover(db: Session, categoria: Categoria):
-    """Tira a categoria dos produtos e dos interesses dos visitantes, e depois a apaga.
-    O banco também tem ON DELETE CASCADE; aqui fica explícito o que acontece."""
     db.execute(delete(produto_categorias).where(produto_categorias.c.categoria_id == categoria.id))
     db.execute(delete(Interesse).where(Interesse.categoria_id == categoria.id))
     db.delete(categoria)

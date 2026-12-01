@@ -1,5 +1,3 @@
-// Administração: categorias e moderação de vendedores. Só o administrador chega aqui.
-
 import { requisitar } from "../api.js";
 import { protegerPagina } from "../auth.js";
 import { classeDaCategoria, criarBotao, criarElemento, marcarCampo, mostrarAviso } from "../interface.js";
@@ -14,7 +12,6 @@ const tabelaVendedores = document.getElementById("tabela-vendedores");
 
 const NOMES_STATUS = { pendente: "Pendente", aprovado: "Aprovado", suspenso: "Suspenso" };
 
-// Quais ações aparecem para cada status (o backend confere as mesmas regras).
 const ACOES_POR_STATUS = {
     pendente: ["aprovar", "suspender"],
     aprovado: ["suspender"],
@@ -25,8 +22,6 @@ const NOMES_ACOES = { aprovar: "Aprovar", suspender: "Suspender", reativar: "Rea
 function textoProdutos(quantidade) {
     return quantidade === 1 ? "1 produto" : `${quantidade} produtos`;
 }
-
-// ---------- Categorias ----------
 
 async function carregarCategorias() {
     const categorias = await requisitar("/api/admin/categorias");
@@ -128,8 +123,6 @@ async function removerCategoria(categoria) {
         mostrarAviso(erro.message);
     }
 }
-
-// ---------- Vendedores ----------
 
 async function carregarVendedores() {
     const status = filtroStatus.value;

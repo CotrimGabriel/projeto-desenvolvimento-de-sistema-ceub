@@ -1,5 +1,3 @@
-// Vitrine: a ordem vem do taggeamento; o filtro e a busca só escolhem o que aparece.
-
 import { requisitar } from "../api.js";
 import { adicionarAoCarrinho } from "../carrinho.js";
 import { criarElemento, criarImagemProduto, criarTags, formatoMoeda, mostrarAviso } from "../interface.js";
@@ -89,7 +87,6 @@ function mostrarProdutos(produtos) {
         : `${produtos.length} ${produtos.length === 1 ? "produto" : "produtos"}`;
 }
 
-// Animação de reordenação: o card sai da posição antiga e desliza até a nova.
 function animarCard(card, posicaoAntiga) {
     if (!posicaoAntiga) {
         return;

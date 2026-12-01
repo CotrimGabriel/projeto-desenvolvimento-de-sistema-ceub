@@ -1,5 +1,3 @@
-"""Moderação de vendedores pelo administrador."""
-
 from sqlalchemy.orm import Session
 
 from app.core.excecoes import Conflito, DadosInvalidos, NaoEncontrado
@@ -7,7 +5,6 @@ from app.models import STATUS_APROVADO, STATUS_PENDENTE, STATUS_SUSPENSO, STATUS
 from app.repositories import produtos as repositorio_produtos
 from app.repositories import usuarios as repositorio_usuarios
 
-# Para cada ação: de quais status ela pode partir e para qual status leva.
 TRANSICOES = {
     "aprovar": ({STATUS_PENDENTE}, STATUS_APROVADO),
     "suspender": ({STATUS_PENDENTE, STATUS_APROVADO}, STATUS_SUSPENSO),
@@ -43,6 +40,5 @@ def mudar_status(db: Session, vendedor_id: int, acao: str) -> tuple[Vendedor, in
 
 
 def remover(db: Session, vendedor_id: int):
-    """Apaga o vendedor, a loja e os produtos dele (cascata)."""
     repositorio_usuarios.remover(db, _buscar(db, vendedor_id))
     db.commit()

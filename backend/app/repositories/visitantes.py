@@ -19,7 +19,6 @@ def criar(db: Session, visitante_id: str) -> Visitante:
 
 
 def listar_interesses(db: Session, visitante_id: str) -> list[Interesse]:
-    """Ranking do visitante: mais cliques primeiro; no empate, o clique mais recente."""
     consulta = (
         select(Interesse)
         .where(Interesse.visitante_id == visitante_id)
@@ -29,7 +28,6 @@ def listar_interesses(db: Session, visitante_id: str) -> list[Interesse]:
 
 
 def somar_cliques(db: Session, visitante_id: str, categoria_ids: list[int], momento: datetime):
-    """Upsert: soma 1 ponto a cada categoria, criando a linha se ainda não existir."""
     if not categoria_ids:
         return
     comando = insert(Interesse).values(

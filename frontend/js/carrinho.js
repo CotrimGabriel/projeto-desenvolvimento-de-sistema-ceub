@@ -1,5 +1,3 @@
-// Carrinho salvo no localStorage. Avisa as outras partes da página pelo evento "carrinho-alterado".
-
 const CHAVE_CARRINHO = "carrinho";
 
 export function lerCarrinho() {
@@ -8,7 +6,6 @@ export function lerCarrinho() {
         if (!Array.isArray(salvo)) {
             return [];
         }
-        // Carrinhos da versão anterior guardavam "emoji" em vez de "imagem".
         return salvo.map((item) => ({ ...item, imagem: item.imagem || item.emoji || "🛍️" }));
     } catch (erro) {
         return [];
@@ -70,7 +67,6 @@ export function valorTotal(carrinho = lerCarrinho()) {
     return carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
 }
 
-// Mantém o contador certo quando o carrinho muda em outra aba.
 window.addEventListener("storage", (evento) => {
     if (evento.key === CHAVE_CARRINHO) {
         window.dispatchEvent(new Event("carrinho-alterado"));

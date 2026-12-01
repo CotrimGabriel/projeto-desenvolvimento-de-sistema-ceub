@@ -1,11 +1,8 @@
-// Sessão do usuário, papéis e guarda de página.
-
 import { apagarToken, lerToken, requisitar, salvarToken } from "./api.js";
 import { mostrarAcessoNegado } from "./interface.js";
 
 const CHAVE_USUARIO = "loja_usuario";
 
-// Mesma herança do backend: o vendedor também é cliente.
 const HERANCA = {
     cliente: ["cliente"],
     vendedor: ["vendedor", "cliente"],
@@ -20,7 +17,6 @@ function salvarUsuario(usuario) {
     try {
         sessionStorage.setItem(CHAVE_USUARIO, JSON.stringify(usuario));
     } catch (erro) {
-        // Sem sessionStorage o menu só não mostra o nome; o token continua valendo nesta página.
     }
 }
 
@@ -51,12 +47,10 @@ export function sair() {
     try {
         sessionStorage.removeItem(CHAVE_USUARIO);
     } catch (erro) {
-        // Nada a limpar.
     }
     window.dispatchEvent(new Event("sessao-alterada"));
 }
 
-// Confere o token no servidor e atualiza os dados do usuário (ex.: status do vendedor).
 export async function atualizarUsuario() {
     if (!lerToken()) {
         return null;
@@ -78,7 +72,6 @@ export function linkDeLogin(destino) {
     return `login.html?voltar=${encodeURIComponent(destino)}`;
 }
 
-// Só aceita voltar para uma página da própria loja (evita redirecionamento aberto).
 export function destinoSeguro(destino) {
     return /^[a-z-]+\.html$/.test(destino || "") ? destino : null;
 }
@@ -87,8 +80,6 @@ export function paginaInicialDo(usuario) {
     return temPapel(usuario, "administrador") ? "admin.html" : "index.html";
 }
 
-// Guarda de página: sem login vai para o login; sem o papel certo, mostra "acesso negado".
-// O backend bloqueia do mesmo jeito; aqui é só para a interface ficar coerente.
 export async function protegerPagina(papel) {
     const paginaAtual = location.pathname.split("/").pop() || "index.html";
     let usuario = null;
